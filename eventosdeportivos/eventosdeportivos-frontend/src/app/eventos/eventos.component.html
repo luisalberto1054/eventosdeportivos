@@ -1,0 +1,16 @@
+<h2>Eventos</h2>
+<form (ngSubmit)="guardar()">
+  <input placeholder="Nombre" [(ngModel)]="modelo.nombre" name="nombre" required />
+  <input type="date" [(ngModel)]="modelo.fecha" name="fecha" required />
+  <input placeholder="Ubicación" [(ngModel)]="modelo.ubicacion" name="ubicacion" />
+  <input placeholder="Descripción" [(ngModel)]="modelo.descripcion" name="descripcion" />
+  <button type="submit">Guardar</button>
+</form>
+
+<ul>
+  <li *ngFor="let e of eventos">
+    {{e.nombre}} - {{e.fecha}} - {{e.ubicacion}}
+    <button (click)="editar(e)">Editar</button>
+    <button (click)="eliminar(e.eventoId)">Eliminar</button>
+  </li>
+</ul>

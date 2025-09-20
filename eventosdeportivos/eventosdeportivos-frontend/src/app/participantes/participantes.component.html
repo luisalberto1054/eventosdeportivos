@@ -1,0 +1,16 @@
+<h2>Participantes</h2>
+<form (ngSubmit)="guardar()">
+  <input placeholder="Nombre" [(ngModel)]="modelo.nombre" name="nombre" required />
+  <input placeholder="Apellido" [(ngModel)]="modelo.apellido" name="apellido" required />
+  <input placeholder="Email" [(ngModel)]="modelo.email" name="email" />
+  <input placeholder="Teléfono" [(ngModel)]="modelo.telefono" name="telefono" />
+  <button type="submit">Guardar</button>
+</form>
+
+<ul>
+  <li *ngFor="let p of participantes">
+    {{p.nombre}} {{p.apellido}} - {{p.email}} - {{p.telefono}}
+    <button (click)="editar(p)">Editar</button>
+    <button (click)="eliminar(p.participanteId)">Eliminar</button>
+  </li>
+</ul>
